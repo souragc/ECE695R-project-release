@@ -13,8 +13,6 @@ heap access for 2 extra cycles. See `report.pdf` for the design and results.
 | `hardware/reports/` | Utilization, timing and power reports |
 | `software/sw_basline/src/` | MicroBlaze app: tagging library and allocator (`taglib/`), micro-benchmarks (`main.c`), Juliet tests (`juliet/`), workloads (`workloads/`) |
 | `juliet/`, `workloads_host/` | Dry runs on a PC (no board) |
-| `results/` | Board measurement logs |
-| `figures/` | Figure scripts and diagram sources |
 
 ## Build and run
 
