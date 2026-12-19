@@ -1,0 +1,2 @@
+/* host stub */
+#define XPAR_MICROBLAZE_D_CACHE_HIGHADDR 0x83FFFFFF

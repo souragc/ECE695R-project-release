@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#191919">
+  <!-- Checker state machine (simplified). EAT exists only on the write side. Timing and fault
+       registers are explained in the report (V-A) and slide 9 notes. -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666666"/>
+    </marker>
+  </defs>
+  <rect width="900" height="330" fill="white"/>
+
+  <g text-anchor="middle" font-weight="bold">
+    <rect x="30"  y="130" width="100" height="44" rx="22" fill="#e6e6e6" stroke="#666"/><text x="80"  y="157">IDLE</text>
+    <rect x="190" y="130" width="100" height="44" rx="22" fill="#f3f1ec" stroke="#8e6f3e"/><text x="240" y="157">WAIT</text>
+    <rect x="350" y="130" width="100" height="44" rx="22" fill="#f3f1ec" stroke="#8e6f3e"/><text x="400" y="157">CMP</text>
+    <rect x="540" y="50"  width="100" height="44" rx="22" fill="#f3f1ec" stroke="#8e6f3e"/><text x="590" y="77">FWD</text>
+    <rect x="540" y="210" width="100" height="44" rx="22" fill="#ffffff" stroke="#191919"/><text x="590" y="237">DRAIN</text>
+    <rect x="690" y="210" width="100" height="44" rx="22" fill="#ffffff" stroke="#191919"/><text x="740" y="237">EAT</text>
+    <rect x="790" y="130" width="90"  height="44" rx="22" fill="#ffffff" stroke="#191919"/><text x="835" y="157">RESP</text>
+  </g>
+
+  <g stroke="#666666" stroke-width="1.4" fill="none">
+    <line x1="130" y1="152" x2="188" y2="152" marker-end="url(#a)"/>
+    <line x1="290" y1="152" x2="348" y2="152" marker-end="url(#a)"/>
+    <polyline points="450,145 500,72 538,72" marker-end="url(#a)"/>
+    <polyline points="450,160 500,232 538,232" marker-end="url(#a)"/>
+    <path d="M 590 50 Q 330 -5 80 128" marker-end="url(#a)"/>
+    <line x1="640" y1="232" x2="688" y2="232" marker-end="url(#a)"/>
+    <polyline points="790,232 835,232 835,176" marker-end="url(#a)"/>
+    <polyline points="630,214 800,172" stroke-dasharray="5 4" marker-end="url(#a)"/>
+    <polyline points="880,152 892,152 892,300 80,300 80,176" marker-end="url(#a)"/>
+  </g>
+  <g font-size="12" fill="#666666">
+    <text x="136" y="142">checked</text>
+    <text x="300" y="142">lookup</text>
+    <text x="478" y="80" text-anchor="end">match, or</text>
+    <text x="478" y="95" text-anchor="end">report-only</text>
+    <text x="420" y="252">mismatch, enforce</text>
+    <text x="300" y="30">forward to MIG</text>
+    <text x="645" y="252">drained</text>
+    <text x="672" y="186">read</text>
+    <text x="760" y="275">write: drop data</text>
+    <text x="400" y="294">SLVERR to CPU</text>
+  </g>
+</svg>

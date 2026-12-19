@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#191919">
+  <!-- Tag Engine microarchitecture (simplified). Details: report V-A..C, slide 8-10 notes. -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666666"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8e6f3e"/>
+    </marker>
+  </defs>
+  <rect width="900" height="420" fill="white"/>
+
+  <text x="20" y="30" font-size="12" fill="#666">from CPU (AXI4)</text>
+  <text x="880" y="30" text-anchor="end" font-size="12" fill="#666">to MIG</text>
+
+  <!-- bypass -->
+  <line x1="40" y1="55" x2="860" y2="55" stroke="#a8a8a8" stroke-width="2" marker-end="url(#a)"/>
+  <text x="450" y="47" text-anchor="middle" font-size="12" fill="#666">bypass: everything else, +0 cycles</text>
+
+  <!-- AR/AW -->
+  <line x1="40" y1="120" x2="148" y2="120" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="45" y="112" font-size="12">AR, AW</text>
+  <rect x="150" y="90" width="150" height="60" rx="6" fill="#f3f1ec" stroke="#8e6f3e"/>
+  <text x="225" y="115" text-anchor="middle" font-size="13">decode</text>
+  <text x="225" y="134" text-anchor="middle" font-size="12" fill="#666666">heap? strip tag</text>
+
+  <rect x="350" y="80" width="150" height="90" rx="6" fill="#f3f1ec" stroke="#8e6f3e"/>
+  <line x1="350" y1="125" x2="500" y2="125" stroke="#8e6f3e" stroke-dasharray="4 3"/>
+  <text x="425" y="107" text-anchor="middle" font-size="13">read FSM</text>
+  <text x="425" y="153" text-anchor="middle" font-size="13">write FSM</text>
+  <line x1="300" y1="105" x2="348" y2="100" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="300" y1="135" x2="348" y2="150" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="500" y1="100" x2="860" y2="100" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="500" y1="150" x2="860" y2="150" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- W -->
+  <line x1="40" y1="205" x2="348" y2="205" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="45" y="197" font-size="12">W</text>
+  <rect x="350" y="185" width="150" height="40" rx="6" fill="#f3f1ec" stroke="#8e6f3e"/>
+  <text x="425" y="210" text-anchor="middle" font-size="13">W gate</text>
+  <line x1="500" y1="205" x2="860" y2="205" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- R/B -->
+  <rect x="600" y="240" width="160" height="40" rx="6" fill="#f3f1ec" stroke="#8e6f3e"/>
+  <text x="680" y="265" text-anchor="middle" font-size="13">response mux</text>
+  <line x1="860" y1="260" x2="762" y2="260" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="600" y1="260" x2="42" y2="260" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="45" y="252" font-size="12">R, B (or SLVERR)</text>
+  <text x="870" y="252" text-anchor="end" font-size="12">R, B</text>
+
+  <!-- tag table + control port -->
+  <rect x="300" y="310" width="200" height="60" rx="6" fill="#e3dbcf" stroke="#8e6f3e" stroke-width="1.5"/>
+  <text x="400" y="336" text-anchor="middle" font-weight="bold" font-size="13">tag table</text>
+  <text x="400" y="355" text-anchor="middle" font-size="12">BRAM 256K x 4 bit</text>
+  <polyline points="380,170 380,178 330,178 330,308" fill="none" stroke="#8e6f3e" stroke-width="1.5" marker-end="url(#g)"/>
+  <text x="336" y="296" font-size="11" fill="#8e6f3e">port A</text>
+
+  <rect x="580" y="310" width="300" height="60" rx="6" fill="#f3f1ec" stroke="#8e6f3e"/>
+  <text x="730" y="336" text-anchor="middle" font-weight="bold" font-size="13">control port</text>
+  <text x="730" y="355" text-anchor="middle" font-size="12">CTRL · faults · window · retag · LFSR</text>
+  <line x1="578" y1="340" x2="502" y2="340" stroke="#8e6f3e" stroke-width="1.5" marker-end="url(#g)"/>
+  <text x="510" y="332" font-size="11" fill="#8e6f3e">port B</text>
+  <line x1="730" y1="405" x2="730" y2="372" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="740" y="400" font-size="12" fill="#666">AXI-Lite from CPU</text>
+</svg>
